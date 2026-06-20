@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Analyzer — ATS Resume Scanner</title>
+    <meta name="description" content="Upload your resume PDF and job description to get an instant ATS compatibility score with skill gap analysis.">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎯</text></svg>">
+</head>
+<body>
+
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar" id="navbar">
+        <a href="index.html" class="navbar-brand">
+            <span class="brand-icon">📄</span>
+            ATS Scanner
+        </a>
+
+        <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">☰</button>
+
+        <ul class="navbar-links" id="navbar-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#about">About</a></li>
+            <li><a href="index.html#architecture">Architecture</a></li>
+            <li><a href="analyze.html" class="navbar-cta">Analyze Resume →</a></li>
+        </ul>
+    </nav>
+
+
+    <!-- ===== ANALYZER ===== -->
+    <main class="analyzer-page">
+        <div class="analyzer-container">
+
+            <!-- Header -->
+            <div class="analyzer-header">
+                <h1>Resume <span class="gradient-text">Analyzer</span></h1>
+                <p>Upload your resume and paste the job description to get your ATS compatibility report.</p>
+            </div>
+
+            <!-- Two-column grid -->
+            <div class="analyzer-grid">
+
+                <!-- ===== INPUT PANEL ===== -->
+                <div class="input-panel">
+                    <h2>📤 Upload & Analyze</h2>
+
+                    <!-- PDF Upload Zone -->
+                    <div class="upload-zone" id="upload-zone">
+                        <div class="upload-prompt">
+                            <div class="upload-icon">📁</div>
+                            <h3>Drop your resume here</h3>
+                            <p>or click to browse — PDF only, max 10 MB</p>
+                        </div>
+                        <div class="file-info" id="file-info">
+                            <span>✅</span>
+                            <span id="file-name">resume.pdf</span>
+                        </div>
+                    </div>
+
+                    <input type="file"
+                           id="file-input"
+                           class="file-input"
+                           accept=".pdf"
+                           aria-label="Upload resume PDF">
+
+                    <!-- Job Description -->
+                    <div class="form-group">
+                        <label for="job-description">
+                            Job Description <span class="required">*</span>
+                        </label>
+                        <textarea
+                            id="job-description"
+                            placeholder="Paste the full job description here...&#10;&#10;Example:&#10;We are looking for a Senior Java Developer with experience in Spring Boot, AWS, Docker, and microservices architecture..."
+                        ></textarea>
+                    </div>
+
+                    <!-- Analyze Button -->
+                    <button class="btn btn-primary analyze-btn"
+                            id="analyze-btn"
+                            disabled>
+                        <span id="btn-text">🔍 Analyze Resume</span>
+                    </button>
+                </div>
+
+
+                <!-- ===== RESULTS PANEL ===== -->
+                <div class="results-panel">
+                    <h2>📊 Analysis Results</h2>
+
+                    <!-- Empty State -->
+                    <div class="results-empty" id="results-empty">
+                        <span class="empty-icon">📋</span>
+                        <p>Upload a resume and job description<br>to see your ATS analysis here.</p>
+                    </div>
+
+                    <!-- Loading -->
+                    <div class="loading-overlay" id="loading-overlay">
+                        <div class="spinner"></div>
+                        <p>Analyzing your resume with AI...</p>
+                    </div>
+
+                    <!-- Results Content -->
+                    <div class="results-content" id="results-content">
+
+                        <!-- ATS Score Card -->
+                        <div class="score-hero">
+                            <div class="score-value" id="score-value">—</div>
+                            <div class="score-label">ATS Compatibility Score</div>
+                            <span class="grade-badge" id="grade-badge">—</span>
+                        </div>
+
+                        <!-- Recommendation -->
+                        <div class="recommendation-card">
+                            <div class="rec-label">Recommendation</div>
+                            <div class="rec-value" id="rec-value">—</div>
+                        </div>
+
+                        <!-- Metrics Grid -->
+                        <div class="metrics-grid">
+                            <div class="metric-card">
+                                <div class="metric-label">Semantic Similarity</div>
+                                <div class="metric-value" id="sim-value">—</div>
+                                <div class="metric-bar">
+                                    <div class="bar-fill bar-cool" id="sim-bar" style="width: 0%"></div>
+                                </div>
+                            </div>
+
+                            <div class="metric-card">
+                                <div class="metric-label">Skill Match</div>
+                                <div class="metric-value" id="skill-value">—</div>
+                                <div class="metric-bar">
+                                    <div class="bar-fill bar-green" id="skill-bar" style="width: 0%"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Matched Skills -->
+                        <div class="skills-section">
+                            <h4>✅ Matched Skills</h4>
+                            <div class="skills-tags" id="matched-tags">
+                                <span class="no-skills">—</span>
+                            </div>
+                        </div>
+
+                        <!-- Missing Skills -->
+                        <div class="skills-section">
+                            <h4>❌ Missing Skills</h4>
+                            <div class="skills-tags" id="missing-tags">
+                                <span class="no-skills">—</span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <p>© 2026 ATS Resume Scanner — Built with Spring Boot, Flask & AI</p>
+    </footer>
+
+
+    <!-- ===== SCRIPTS ===== -->
+    <script src="js/api.js"></script>
+    <script src="js/analyze.js"></script>
+    <script>
+        // Mobile nav toggle
+        const navToggle = document.getElementById("nav-toggle");
+        const navLinks  = document.getElementById("navbar-links");
+
+        navToggle.addEventListener("click", () => {
+            navLinks.classList.toggle("active");
+        });
+    </script>
+
+</body>
+</html>

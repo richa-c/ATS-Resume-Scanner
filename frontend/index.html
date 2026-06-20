@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATS Resume Scanner — AI-Powered Resume Analysis</title>
+    <meta name="description" content="Analyze your resume against any job description using AI-powered ATS scoring with semantic matching, skill extraction, and actionable recommendations.">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📄</text></svg>">
+</head>
+<body>
+
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar" id="navbar">
+        <a href="index.html" class="navbar-brand">
+            <span class="brand-icon">📄</span>
+            ATS Scanner
+        </a>
+
+        <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">☰</button>
+
+        <ul class="navbar-links" id="navbar-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#problems">Problems</a></li>
+            <li><a href="#solution">Solution</a></li>
+            <li><a href="#architecture">Architecture</a></li>
+            <li><a href="#tech-stack">Tech Stack</a></li>
+            <li><a href="analyze.html" class="navbar-cta">Analyze Resume →</a></li>
+        </ul>
+    </nav>
+
+
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="hero">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span class="pulse-dot"></span>
+                AI-Powered Resume Analysis
+            </div>
+
+            <h1>
+                Decode Your Resume's<br>
+                <span class="gradient-text">ATS Compatibility</span>
+            </h1>
+
+            <p>
+                Upload your resume and job description to get an instant
+                ATS score with semantic matching, skill gap analysis,
+                and actionable recommendations.
+            </p>
+
+            <div class="hero-actions">
+                <a href="analyze.html" class="btn btn-primary" id="hero-cta">
+                    🚀 Analyze My Resume
+                </a>
+                <a href="#about" class="btn btn-outline">
+                    Learn More ↓
+                </a>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ===== ABOUT ATS ===== -->
+    <section class="section" id="about">
+        <div class="section-header">
+            <span class="section-tag">Understanding ATS</span>
+            <h2>What is an Applicant Tracking System?</h2>
+            <p>
+                ATS software filters resumes before a human ever sees them.
+                Understanding how they work is the first step to getting hired.
+            </p>
+        </div>
+
+        <div class="about-grid">
+            <div class="about-card">
+                <div class="card-icon icon-brand">🤖</div>
+                <h3>Automated Filtering</h3>
+                <p>
+                    Over 98% of Fortune 500 companies use ATS to automatically
+                    screen and rank resumes before a recruiter reviews them.
+                </p>
+            </div>
+
+            <div class="about-card">
+                <div class="card-icon icon-cool">🔍</div>
+                <h3>Keyword Matching</h3>
+                <p>
+                    ATS systems scan for specific keywords, skills, and phrases
+                    that match the job description to determine relevance.
+                </p>
+            </div>
+
+            <div class="about-card">
+                <div class="card-icon icon-green">📊</div>
+                <h3>Ranking & Scoring</h3>
+                <p>
+                    Each resume receives a compatibility score. Only the
+                    top-ranked candidates are forwarded to hiring managers.
+                </p>
+            </div>
+
+            <div class="about-card">
+                <div class="card-icon icon-warm">⚡</div>
+                <h3>Speed Over Quality</h3>
+                <p>
+                    Traditional ATS evaluates in seconds — missing nuanced
+                    qualifications, transferable skills, and context.
+                </p>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ===== TRADITIONAL ATS PROBLEMS ===== -->
+    <section class="section section-alt" id="problems">
+        <div class="section-header">
+            <span class="section-tag">The Problem</span>
+            <h2>Why Traditional ATS Fails Candidates</h2>
+            <p>
+                Most ATS systems are rigid keyword matchers that reject
+                qualified candidates for the wrong reasons.
+            </p>
+        </div>
+
+        <div class="problems-list">
+            <div class="problem-item">
+                <span class="problem-number">01</span>
+                <div>
+                    <h4>Keyword Tunnel Vision</h4>
+                    <p>Exact-match algorithms reject resumes using synonyms or different phrasing for the same skill.</p>
+                </div>
+            </div>
+
+            <div class="problem-item">
+                <span class="problem-number">02</span>
+                <div>
+                    <h4>Format Sensitivity</h4>
+                    <p>Complex layouts, tables, columns, and graphics cause parsing failures, losing critical information.</p>
+                </div>
+            </div>
+
+            <div class="problem-item">
+                <span class="problem-number">03</span>
+                <div>
+                    <h4>No Semantic Understanding</h4>
+                    <p>Traditional systems can't understand that "led a team of 10 engineers" demonstrates leadership ability.</p>
+                </div>
+            </div>
+
+            <div class="problem-item">
+                <span class="problem-number">04</span>
+                <div>
+                    <h4>Black-Box Rejection</h4>
+                    <p>Candidates never know why they were rejected — no feedback, no transparency, no path to improve.</p>
+                </div>
+            </div>
+
+            <div class="problem-item">
+                <span class="problem-number">05</span>
+                <div>
+                    <h4>Bias Amplification</h4>
+                    <p>Poorly designed filters disproportionately reject candidates from non-traditional backgrounds.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ===== OUR SOLUTION ===== -->
+    <section class="section" id="solution">
+        <div class="section-header">
+            <span class="section-tag">Our Solution</span>
+            <h2>AI-Powered Resume Intelligence</h2>
+            <p>
+                We combine semantic AI with skill-based analysis to give you
+                transparent, actionable insights about your resume.
+            </p>
+        </div>
+
+        <div class="solution-grid">
+            <div class="solution-card">
+                <div class="card-icon">🧠</div>
+                <h3>Semantic Matching</h3>
+                <p>
+                    Using sentence-transformers (all-MiniLM-L6-v2), we compare
+                    the meaning of your resume against the job description —
+                    not just keywords.
+                </p>
+            </div>
+
+            <div class="solution-card">
+                <div class="card-icon">🎯</div>
+                <h3>Skill Gap Analysis</h3>
+                <p>
+                    Our skill engine extracts and cross-references skills
+                    from both documents, showing exactly what's matched
+                    and what's missing.
+                </p>
+            </div>
+
+            <div class="solution-card">
+                <div class="card-icon">📈</div>
+                <h3>ATS Score & Grade</h3>
+                <p>
+                    Get a composite ATS score combining semantic similarity
+                    and skill match, with a clear grade and hiring
+                    recommendation.
+                </p>
+            </div>
+
+            <div class="solution-card">
+                <div class="card-icon">📄</div>
+                <h3>PDF Intelligence</h3>
+                <p>
+                    Upload your resume as a PDF — our parser extracts
+                    text cleanly using pdfplumber, handling multi-page
+                    documents seamlessly.
+                </p>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ===== ARCHITECTURE ===== -->
+    <section class="section section-alt" id="architecture">
+        <div class="section-header">
+            <span class="section-tag">How It Works</span>
+            <h2>System Architecture</h2>
+            <p>
+                A two-tier microservice architecture connecting
+                Spring Boot to a Python ML pipeline.
+            </p>
+        </div>
+
+        <div class="architecture-flow">
+            <div class="flow-step">
+                <span class="step-number">1</span>
+                <div class="step-content">
+                    <h4>📄 PDF Upload</h4>
+                    <p>User uploads resume PDF + job description via the frontend</p>
+                </div>
+            </div>
+            <div class="flow-connector"></div>
+
+            <div class="flow-step">
+                <span class="step-number">2</span>
+                <div class="step-content">
+                    <h4>☕ Spring Boot Gateway</h4>
+                    <p>Java backend receives the multipart request and forwards to Flask</p>
+                </div>
+            </div>
+            <div class="flow-connector"></div>
+
+            <div class="flow-step">
+                <span class="step-number">3</span>
+                <div class="step-content">
+                    <h4>🐍 Flask ML Service</h4>
+                    <p>Python service extracts text from PDF using pdfplumber</p>
+                </div>
+            </div>
+            <div class="flow-connector"></div>
+
+            <div class="flow-step">
+                <span class="step-number">4</span>
+                <div class="step-content">
+                    <h4>🧠 AI Orchestrator</h4>
+                    <p>Runs skill extraction, semantic similarity, and ATS scoring pipeline</p>
+                </div>
+            </div>
+            <div class="flow-connector"></div>
+
+            <div class="flow-step">
+                <span class="step-number">5</span>
+                <div class="step-content">
+                    <h4>🎯 ATS Result</h4>
+                    <p>Returns score, grade, recommendation, matched & missing skills</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ===== TECH STACK ===== -->
+    <section class="section" id="tech-stack">
+        <div class="section-header">
+            <span class="section-tag">Technology</span>
+            <h2>Built With Modern Tech Stack</h2>
+            <p>
+                Enterprise-grade tools powering every layer
+                of the analysis pipeline.
+            </p>
+        </div>
+
+        <div class="tech-grid">
+            <div class="tech-card">
+                <span class="tech-icon">☕</span>
+                <div class="tech-info">
+                    <h4>Spring Boot 3</h4>
+                    <span>Java Backend</span>
+                </div>
+            </div>
+
+            <div class="tech-card">
+                <span class="tech-icon">🐍</span>
+                <div class="tech-info">
+                    <h4>Flask</h4>
+                    <span>Python ML Service</span>
+                </div>
+            </div>
+
+            <div class="tech-card">
+                <span class="tech-icon">🤗</span>
+                <div class="tech-info">
+                    <h4>Sentence Transformers</h4>
+                    <span>Semantic Matching</span>
+                </div>
+            </div>
+
+            <div class="tech-card">
+                <span class="tech-icon">📊</span>
+                <div class="tech-info">
+                    <h4>scikit-learn</h4>
+                    <span>Cosine Similarity</span>
+                </div>
+            </div>
+
+            <div class="tech-card">
+                <span class="tech-icon">📄</span>
+                <div class="tech-info">
+                    <h4>pdfplumber</h4>
+                    <span>PDF Extraction</span>
+                </div>
+            </div>
+
+            <div class="tech-card">
+                <span class="tech-icon">🌐</span>
+                <div class="tech-info">
+                    <h4>HTML / CSS / JS</h4>
+                    <span>Frontend UI</span>
+                </div>
+            </div>
+
+            <div class="tech-card">
+                <span class="tech-icon">🔁</span>
+                <div class="tech-info">
+                    <h4>REST API</h4>
+                    <span>Service Communication</span>
+                </div>
+            </div>
+
+            <div class="tech-card">
+                <span class="tech-icon">📦</span>
+                <div class="tech-info">
+                    <h4>Maven</h4>
+                    <span>Build Tool</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ===== CTA ===== -->
+    <section class="cta-section">
+        <h2>Ready to Optimize Your Resume?</h2>
+        <p>Get your ATS score in seconds — completely free.</p>
+        <a href="analyze.html" class="btn btn-primary" id="cta-analyze-btn">
+            🚀 Analyze My Resume Now
+        </a>
+    </section>
+
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <p>© 2026 ATS Resume Scanner — Built with Spring Boot, Flask & AI</p>
+    </footer>
+
+
+    <!-- ===== SCRIPTS ===== -->
+    <script>
+        // Mobile nav toggle
+        const navToggle = document.getElementById("nav-toggle");
+        const navLinks  = document.getElementById("navbar-links");
+
+        navToggle.addEventListener("click", () => {
+            navLinks.classList.toggle("active");
+        });
+
+        // Close nav on link click (mobile)
+        navLinks.querySelectorAll("a").forEach(link => {
+            link.addEventListener("click", () => {
+                navLinks.classList.remove("active");
+            });
+        });
+
+        // Scroll animation for sections
+        const observer = new IntersectionObserver(
+            (entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = "1";
+                        entry.target.style.transform = "translateY(0)";
+                    }
+                });
+            },
+            { threshold: 0.1 }
+        );
+
+        document.querySelectorAll(".about-card, .problem-item, .solution-card, .flow-step, .tech-card").forEach(el => {
+            el.style.opacity = "0";
+            el.style.transform = "translateY(20px)";
+            el.style.transition = "opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1)";
+            observer.observe(el);
+        });
+    </script>
+
+</body>
+</html>
