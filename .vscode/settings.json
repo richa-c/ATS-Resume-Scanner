@@ -1,0 +1,10 @@
+{
+  "python.defaultInterpreterPath": "/Users/sangeetha/Downloads/ATS-Resume-Scanner/myenv/bin/python",
+  "python.interpreterPath": "/Users/sangeetha/Downloads/ATS-Resume-Scanner/myenv/bin/python",
+  "python.analysis.extraPaths": [
+    "/Users/sangeetha/Downloads/ATS-Resume-Scanner",
+    "/Users/sangeetha/Downloads/ATS-Resume-Scanner/ml-service",
+    "/Users/sangeetha/Downloads/ATS-Resume-Scanner/myenv/lib/python3.14/site-packages"
+  ],
+  "java.compile.nullAnalysis.mode": "automatic"
+}
