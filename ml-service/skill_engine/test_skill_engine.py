@@ -1,5 +1,9 @@
-from skill_extractor import extract_skills
-from skill_matcher import compare_skills
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+from skill_engine.skill_extractor import extract_skills
+from skill_engine.skill_matcher import compare_skills
 
 resume_text = """
 Java Developer with AWS,

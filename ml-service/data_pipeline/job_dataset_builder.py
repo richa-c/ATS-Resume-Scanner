@@ -1,6 +1,11 @@
-import pandas as pd
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-df = pd.read_csv("/Users/sangeetha/Downloads/ATS-Resume-Scanner/job_title_des.csv")
+import pandas as pd
+import config
+
+df = pd.read_csv(config.JOB_TITLE_DES_CSV)
 
 df.columns = [
     c.strip().lower().replace(" ", "_")
@@ -10,7 +15,7 @@ df.columns = [
 df["job_id"] = range(1, len(df) + 1)
 
 df.to_csv(
-    "../output/processed_jobs.csv",
+    config.PROCESSED_JOBS_CSV,
     index=False
 )
 

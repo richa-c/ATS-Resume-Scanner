@@ -1,18 +1,23 @@
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
 import pandas as pd
 from collections import Counter
+import config
 
 skills = pd.read_csv(
-    "/Users/sangeetha/Downloads/ATS-Resume-Scanner/data/skills_seed.csv"
+    config.SKILLS_SEED_CSV
 )["skill"].tolist()
 
 skills = [s.lower() for s in skills]
 
 resume_df = pd.read_csv(
-    "/Users/sangeetha/Downloads/ATS-Resume-Scanner/ml-service/output/master_resume_dataset.csv"
+    config.MASTER_RESUME_DATASET_CSV
 )
 
 job_df = pd.read_csv(
-    "/Users/sangeetha/Downloads/ATS-Resume-Scanner/job_title_des.csv"
+    config.JOB_TITLE_DES_CSV
 )
 
 counter = Counter()
@@ -51,7 +56,7 @@ result = result.sort_values(
 )
 
 result.to_csv(
-    "/Users/sangeetha/Downloads/ATS-Resume-Scanner/data/skills_master.csv",
+    config.SKILLS_MASTER_CSV,
     index=False
 )
 

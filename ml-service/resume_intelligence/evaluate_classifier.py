@@ -1,11 +1,16 @@
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
 import pandas as pd
 import joblib
+import config
 
 from sklearn.metrics import classification_report
 from sklearn.model_selection import train_test_split
 
 df = pd.read_csv(
-    "../output/resume_text_dataset.csv"
+    config.RESUME_TEXT_DATASET_CSV
 )
 
 df = df.dropna(subset=["resume_text"])
@@ -14,15 +19,15 @@ X = df["resume_text"]
 y = df["category"]
 
 vectorizer = joblib.load(
-    "../models/tfidf_vectorizer.pkl"
+    config.TFIDF_VECTORIZER_MODEL
 )
 
 encoder = joblib.load(
-    "../models/label_encoder.pkl"
+    config.LABEL_ENCODER_MODEL
 )
 
 model = joblib.load(
-    "../models/resume_classifier.pkl"
+    config.RESUME_CLASSIFIER_MODEL
 )
 
 X = vectorizer.transform(X)

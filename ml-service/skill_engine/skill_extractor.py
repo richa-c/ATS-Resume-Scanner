@@ -1,7 +1,12 @@
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
 import pandas as pd
+import config
 
 skills = pd.read_csv(
-    "/Users/sangeetha/Downloads/ATS-Resume-Scanner/data/skills_master.csv"
+    config.SKILLS_MASTER_CSV
 )
 
 SKILLS = (
@@ -25,8 +30,6 @@ def extract_skills(text):
         list(set(found))
     )
 
-from skill_engine.skill_extractor import SKILLS
-
-
-print("Total skills:", len(SKILLS))
-print(SKILLS[:50])
+if __name__ == "__main__":
+    print("Total skills:", len(SKILLS))
+    print(SKILLS[:50])

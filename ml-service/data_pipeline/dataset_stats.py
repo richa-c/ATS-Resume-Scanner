@@ -1,8 +1,13 @@
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
 import json
 import pandas as pd
+import config
 
 resume_df = pd.read_csv(
-    "../output/resume_text_dataset.csv"
+    config.RESUME_TEXT_DATASET_CSV
 )
 
 stats = {
@@ -22,7 +27,7 @@ stats = {
 }
 
 with open(
-    "../output/dataset_stats.json",
+    config.DATASET_STATS_JSON,
     "w"
 ) as f:
 

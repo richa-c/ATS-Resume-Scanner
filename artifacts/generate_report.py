@@ -241,7 +241,12 @@ The results of our implementation demonstrate the viability of combining semanti
 6. Pedregosa, F., Varoquaux, G., Gramfort, A., Michel, V., Thirion, B., Grisel, O., Blondel, M., Prettenhofer, P., Weiss, R., Dubourg, V., & Vanderplas, J. (2011). Scikit-learn: Machine Learning in Python. *Journal of Machine Learning Research*, 12, 2825-2830.
 """
     
-    output_dir = "/Users/sangeetha/Downloads/ATS-Resume-Scanner/artifacts"
+    import sys
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "ml-service"))
+
+    import config
+    output_dir = config.ARTIFACTS_DIR
     os.makedirs(output_dir, exist_ok=True)
     
     file_path = os.path.join(output_dir, "ATS_Resume_Scanner_Report.md")

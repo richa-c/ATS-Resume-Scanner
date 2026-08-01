@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# macOS
+.DS_Store
+
+# Virtual environment
+myenv/
+
+# Java / Maven
+backend/target/
+
+# VS Code (optional)
+.vscode/
+
+# Environment variables
+.env
+
+# Large datasets and training files
+archive/
+models/
+data/
+job_title_des.csv
+PROJECT_EXPLAINED.md

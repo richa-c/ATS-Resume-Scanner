@@ -1,5 +1,10 @@
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
 import pandas as pd
 import joblib
+import config
 
 from sklearn.model_selection import train_test_split
 from sklearn.feature_extraction.text import TfidfVectorizer
@@ -10,7 +15,7 @@ from sklearn.metrics import accuracy_score
 from xgboost import XGBClassifier
 
 df = pd.read_csv(
-    "../output/master_resume_dataset.csv"
+    config.MASTER_RESUME_DATASET_CSV
 )
 
 df = df.dropna()
@@ -60,17 +65,17 @@ print(
 
 joblib.dump(
     model,
-    "../../models/resume_classifier.pkl"
+    config.RESUME_CLASSIFIER_MODEL
 )
 
 joblib.dump(
     vectorizer,
-    "../../models/tfidf_vectorizer.pkl"
+    config.TFIDF_VECTORIZER_MODEL
 )
 
 joblib.dump(
     label_encoder,
-    "../../models/label_encoder.pkl"
+    config.LABEL_ENCODER_MODEL
 )
 
 print("Saved Models")

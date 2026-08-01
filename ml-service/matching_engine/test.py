@@ -1,4 +1,9 @@
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
 import pandas as pd
+import config
 
 from matching_engine.semantic_matcher import (
     semantic_match
@@ -9,7 +14,7 @@ from matching_engine.match_analyzer import (
 )
 
 job_df = pd.read_pickle(
-    "/Users/sangeetha/Downloads/ATS-Resume-Scanner/ml-service/output/job_profiles_with_embeddings.pkl"
+    config.JOB_PROFILES_PICKLE
 )
 
 java_jobs = job_df[

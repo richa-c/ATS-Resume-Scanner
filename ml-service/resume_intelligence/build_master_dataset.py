@@ -1,8 +1,13 @@
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
 import pandas as pd
+import config
 
 # PDF dataset from Sprint 1
 pdf_df = pd.read_csv(
-    "../output/resume_text_dataset.csv"
+    config.RESUME_TEXT_DATASET_CSV
 )
 
 pdf_df = pdf_df.rename(
@@ -18,7 +23,7 @@ pdf_df = pdf_df[
 
 # Resume.csv dataset
 resume_df = pd.read_csv(
-    "../../archive/Resume/Resume.csv"
+    config.RESUME_CSV
 )
 
 resume_df = resume_df.rename(
@@ -45,7 +50,7 @@ master_df = master_df.dropna()
 master_df = master_df.drop_duplicates()
 
 master_df.to_csv(
-    "../output/master_resume_dataset.csv",
+    config.MASTER_RESUME_DATASET_CSV,
     index=False
 )
 
