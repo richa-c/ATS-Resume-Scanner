@@ -21,6 +21,5 @@ backend/target/
 # Large datasets and training files
 archive/
 models/
-data/
 job_title_des.csv
 PROJECT_EXPLAINED.md
