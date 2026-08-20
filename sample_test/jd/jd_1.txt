@@ -1,0 +1,20 @@
+Software Engineer
+
+We are looking for a Software Engineer to design, develop, test, and maintain reliable software applications. The engineer will work closely with developers and other teams to deliver production-quality features.
+
+Responsibilities:
+
+* Develop and maintain backend and web applications.
+* Write clean, efficient, and maintainable code.
+* Build and integrate REST APIs.
+* Debug software issues and write unit tests.
+* Work with databases and application data.
+* Use Git for version control and collaborate through code reviews.
+
+Requirements:
+
+* Strong programming and problem-solving skills.
+* Experience with Java, Python, or JavaScript.
+* Knowledge of REST APIs and SQL databases.
+* Understanding of software development and testing practices.
+* Familiarity with Git and collaborative development.

@@ -1,0 +1,20 @@
+ava Backend Engineer
+
+We are seeking a Java Backend Engineer to build scalable services and APIs for our software platform.
+
+Responsibilities:
+
+* Develop backend services using Java and Spring Boot.
+* Design and implement REST APIs.
+* Work with SQL databases and optimize database queries.
+* Write unit and integration tests.
+* Debug production issues and improve application performance.
+* Use Git and participate in code reviews.
+
+Requirements:
+
+* Strong Java programming skills.
+* Experience with Spring Boot and REST APIs.
+* Knowledge of SQL and relational databases.
+* Understanding of HTTP, JSON, and backend architecture.
+* Experience with Git and software testing.

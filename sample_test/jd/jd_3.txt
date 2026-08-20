@@ -1,0 +1,20 @@
+Web Software Engineer
+
+We are looking for a Web Software Engineer to build responsive web applications and connect frontend interfaces with backend services.
+
+Responsibilities:
+
+* Develop interactive web interfaces using JavaScript, HTML, and CSS.
+* Integrate REST APIs and handle JSON data.
+* Build reusable frontend components.
+* Work with backend developers to connect application services.
+* Debug browser and application issues.
+* Use Git for version control.
+
+Requirements:
+
+* Strong JavaScript fundamentals.
+* Knowledge of HTML and CSS.
+* Experience consuming REST APIs.
+* Basic understanding of backend services and databases.
+* Familiarity with Git and modern web development.
